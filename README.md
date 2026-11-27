@@ -1,3 +1,7 @@
+<p align="center">
+  <b>English</b> | <a href="README_ZH.md">简体中文</a>
+</p>
+
 # `vpstm`: Near-Molecular $Q$ Screening and Real-Space Vacuum Propagation for STM
 
 `vpstm` implements the two workflows introduced in our molecular STM vacuum-propagation study:

@@ -1,3 +1,7 @@
+<p align="center">
+  <b>English</b> | <a href="TUTORIAL_ZH.md">简体中文</a>
+</p>
+
 # Step-by-Step Tutorial: Using `vpstm` for Molecular STM Simulations
 
 This guide walks computational chemists and scanning-probe researchers through the complete workflow:
