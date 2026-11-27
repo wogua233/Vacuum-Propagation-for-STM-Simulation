@@ -1,0 +1,12 @@
+mode: vp_region
+known_npy: demo_data/known.npy
+fixed_npy: demo_data/fixed.npy
+potential_npy: demo_data/total_potential_eV.npy
+z_npy: demo_data/z_grid_A.npy
+energy_eV: -0.15
+spacing_A: [0.25, 0.25, 0.25]   # [dz, dy, dx] in Angstrom
+heights_A: [4.0, 6.0, 8.0]      # Target observation heights above corrugated source boundary
+tolerance: 1.0e-8
+maxiter: 1000
+output_npz: vp_region_result.npz
+metadata_json: vp_region_metadata.json

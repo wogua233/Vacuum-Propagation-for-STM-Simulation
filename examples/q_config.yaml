@@ -1,0 +1,14 @@
+mode: q
+source_npz: demo_data/source_jet.npz
+# Optional provenance paths (recorded in output JSON, not parsed automatically):
+# cp2k_outputs:
+#   mo_log: /path/to/project-1_0.MOLog
+#   signed_source: /path/to/orbital.cube
+#   total_potential: /path/to/total_potential_eV.npy
+vacuum_reference_eV: 5.0
+# distance_A is the vertical gap d = z_obs - z_0 (NOT total height above the molecule).
+# In the Figure 2 benchmark: z_0 = 3.25 A, z_obs = 6.00 A -> distance_A = 2.75 A, length_A = 1.375 A.
+distance_A: 2.75
+length_A: 1.375
+threshold: 0.74
+output: q_result.json

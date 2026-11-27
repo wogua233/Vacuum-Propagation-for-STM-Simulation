@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+*.npy
+*.npz
+*_result.json
+*_metadata.json
+examples/demo_data/
+.pytest_cache/
+build/
+dist/

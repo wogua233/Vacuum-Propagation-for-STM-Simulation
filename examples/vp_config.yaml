@@ -1,0 +1,15 @@
+mode: vp
+boundary_npy: demo_data/boundary.npy
+potential_npy: demo_data/total_potential_eV.npy
+z_npy: demo_data/z_grid_A.npy
+# Optional provenance paths:
+# cp2k_outputs:
+#   mo_log: /path/to/project-1_0.MOLog
+#   total_potential: /path/to/total_potential_eV.npy
+energy_eV: -0.15
+spacing_A: [0.25, 0.25, 0.25]   # [dz, dy, dx] in Angstrom
+heights_A: [4.0, 6.0, 8.0]      # Target observation heights within z_grid_A
+tolerance: 1.0e-8
+maxiter: 1000
+output_npz: vp_result.npz
+metadata_json: vp_metadata.json
