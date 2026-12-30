@@ -4,6 +4,10 @@
 
 # `vpstm`: Source-Plane $Q$ Screening and Real-Space Vacuum Propagation for STM/STS
 
+<p align="center">
+  <img src="docs/assets/toc.png" alt="AVTA vs. real-space vacuum propagation (VP) across tunneling heights" width="680">
+</p>
+
 `vpstm` implements the two workflows introduced in our molecular STM/STS vacuum-propagation study:
 
 1. **$Q$ pre-screening (`mode: q`)** — evaluates the dimensionless source-plane descriptor $Q$ on a horizontal source plane $z_0$ prior to full 3D propagation to flag when the atom-centered vacuum-tail approximation (AVTA) risks distorting submolecular contrast.
