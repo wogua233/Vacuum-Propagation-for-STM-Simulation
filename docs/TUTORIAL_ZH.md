@@ -23,8 +23,8 @@ python examples/quickstart_demo.py
 ```
 
 脚本会在 `examples/demo_data/` 下生成合成演示数据，并输出：
-- **低 $Q$ 示例**（$Q \le 0.74 \to$ `avta_acceptable`）：AVTA 与近分子轨道形状及衰减斜率高度吻合。
-- **高 $Q$ 示例**（$Q > 0.74 \to$ `vp_recommended`）：尽管 $z_0$ 面图样接近，但两位点衰减斜率与曲率差异显著，触发 VP 预警。
+- **低 $Q$ 示例**（$Q < 0.5 \to$ `avta_acceptable`）：AVTA 与源面轨道形状及衰减斜率高度吻合。
+- **高 $Q$ 示例**（$Q \ge 0.5 \to$ `vp_recommended`）：尽管 $z_0$ 面图样接近，但两位点衰减斜率与曲率差异显著，触发 VP 预警。
 - **平面（`propagate`）与起伏边界（`propagate_region`）**三维 VP 收敛结果。
 
 接着体验命令行模式：
@@ -35,10 +35,10 @@ cat q_result.json
 ```
 
 `q_result.json` 的关键字段含义：
-- `"Q"`：无量纲近分子描述符（对应正文式 2）。
-- `"recommendation"`：实用建议——`"avta_acceptable"`（$Q \le 0.74$）或 `"vp_recommended"`（$Q > 0.74$）。
+- `"Q"`：无量纲源面描述符（对应正文式 2）。
+- `"recommendation"`：实用建议——`"avta_acceptable"`（$Q < 0.5$）或 `"vp_recommended"`（$Q \ge 0.5$）。
 - `"components"`：按采样区域加权并除以 $\|J_{\mathrm{DFT}}\|_\Omega$ 归一化后的三项 Taylor 展开分量 RMS：
-  - `source`：$z_0$ 面上的近分子图样偏差 $\Delta J$；
+  - `source`：$z_0$ 面上的源面图样偏差 $\Delta J$；
   - `slope`：一阶法向导数偏差 $l\,\partial_z\Delta J$；
   - `curvature`：二阶法向导数偏差 $\frac{1}{2}l^2\,\partial_z^2\Delta J$。
 
@@ -72,7 +72,7 @@ cat q_result.json
    )
    ```
 
-若 $Q > 0.74$，进入第三课执行显式实空间 VP。
+若 $Q \ge 0.5$，进入第三课执行显式实空间 VP。
 
 ---
 

@@ -10,5 +10,5 @@ vacuum_reference_eV: 5.0
 # In the Figure 2 benchmark: z_0 = 3.25 A, z_obs = 6.00 A -> distance_A = 2.75 A, length_A = 1.375 A.
 distance_A: 2.75
 length_A: 1.375
-threshold: 0.74
+threshold: 0.5
 output: q_result.json

@@ -1,25 +1,25 @@
-"""Near-molecular descriptor Q for pre-screening AVTA contrast distortion.
+"""Source-plane descriptor Q for pre-screening AVTA contrast distortion.
 
 F, Fz, Fzz are DFT orbital values and their first two surface-normal (z)
-derivatives evaluated on a horizontal near-molecular reference plane z_0.
+derivatives evaluated on a horizontal source plane z_0 close to the molecule.
 A, Az, Azz are the corresponding atom-centered vacuum-tail approximation (AVTA)
 values and z-derivatives on the same plane.
 
-Practical screening threshold from the 270-condition benchmark (Figure 2, SI S3):
-  - Q <= 0.74: routine AVTA is generally reliable (84.9% within 0.42 mismatch).
-  - Q >  0.74: explicit real-space vacuum propagation (VP) is recommended
-               (68.4% distorted, 4.5x higher risk than below threshold).
+Practical screening guideline from the 270-orbital benchmark (Figure 2, SI S3):
+  - Q <  0.5: routine AVTA is generally reliable (90.8% retain NCC >= 0.90).
+  - Q >= 0.5: explicit real-space vacuum propagation (VP) is recommended
+              (55.4% fall below NCC = 0.90, 6x higher risk; rises further above Q = 1.0).
 """
 import numpy as np
 
 KIN = 3.80998212  # hbar^2 / (2 m_e) in eV * A^2
-Q_THRESHOLD = 0.74
+Q_THRESHOLD = 0.5
 HARMONIC_ORDER = ("s", "py", "pz", "px", "dxy", "dyz", "dz2", "dxz", "dx2_y2")
 
 
 def classify_q(q_value, threshold=Q_THRESHOLD):
     """Return a practical screening recommendation for a computed Q value."""
-    return "vp_recommended" if float(q_value) > float(threshold) else "avta_acceptable"
+    return "vp_recommended" if float(q_value) >= float(threshold) else "avta_acceptable"
 
 
 def normalized_jet(F, Fz, Fzz, w, reg):

@@ -2,21 +2,22 @@
   <b>English</b> | <a href="README_ZH.md">简体中文</a>
 </p>
 
-# `vpstm`: Near-Molecular $Q$ Screening and Real-Space Vacuum Propagation for STM
+# `vpstm`: Source-Plane $Q$ Screening and Real-Space Vacuum Propagation for STM/STS
 
-`vpstm` implements the two workflows introduced in our molecular STM vacuum-propagation study:
+`vpstm` implements the two workflows introduced in our molecular STM/STS vacuum-propagation study:
 
-1. **$Q$ pre-screening (`mode: q`)** — evaluates the dimensionless near-molecular descriptor $Q$ on a reference plane $z_0$ prior to full 3D propagation to flag when the atom-centered vacuum-tail approximation (AVTA) risks distorting submolecular STM contrast.
+1. **$Q$ pre-screening (`mode: q`)** — evaluates the dimensionless source-plane descriptor $Q$ on a horizontal source plane $z_0$ prior to full 3D propagation to flag when the atom-centered vacuum-tail approximation (AVTA) risks distorting submolecular contrast.
 2. **Real-space vacuum propagation (`mode: vp` and `mode: vp_region`)** — solves the stationary 3D Schrödinger equation for signed DFT orbitals across the local effective vacuum potential $U_{\mathrm{eff}}(\mathbf{r})$ from either a planar (`vp`) or corrugated (`vp_region`) source boundary.
 
-### Practical Decision Rule (270-Condition Benchmark)
+### Practical Screening Strategy (270-Orbital Benchmark, Spearman $r_s = 0.76$, ROC–AUC $= 0.83$)
 
-| Descriptor value | Risk of contrast distortion ($\mathrm{mismatch} > 0.42$) | Recommended workflow |
+| Descriptor range | Risk of contrast distortion ($\mathrm{NCC} < 0.90$, mismatch $> 0.45$) | Recommended workflow |
 |---|---:|---|
-| $Q \le 0.74$ | 15.1% (84.9% within cutoff) | Routine AVTA is generally reliable |
-| $Q > 0.74$ | 68.4% (4.5× higher risk) | Run explicit real-space VP (`vp` / `vp_region`) |
+| $Q < 0.5$ | 9.2% (90.8% retain $\mathrm{NCC} \ge 0.90$) | Routine AVTA is generally reliable |
+| $0.5 \le Q \le 1.0$ | 51.3% (median $\mathrm{NCC} = 0.899$) | Explicit real-space VP (`vp` / `vp_region`) |
+| $Q > 1.0$ | 60.7% (high risk; median $\mathrm{NCC} = 0.820$) | Explicit real-space VP (`vp` / `vp_region`) |
 
-Switching to VP whenever $Q > 0.74$ captures 72.0% of distorted imaging conditions while sparing 63.7% of conditions from full 3D propagation.
+Using routine AVTA for $Q < 0.5$ and switching to explicit VP whenever $Q \ge 0.5$ (where the distortion rate jumps 6-fold to 55.4%) captures 86.5% of distorted orbitals while sparing 48.5% of orbitals from full 3D propagation.
 
 ---
 
@@ -73,7 +74,7 @@ For a detailed step-by-step walkthrough (including how to go from CP2K `.cube` o
 ```python
 import vpstm
 
-# 1. Evaluate Q and get screening recommendation (threshold = 0.74)
+# 1. Evaluate Q and get screening recommendation (default threshold = 0.5)
 q_val, detail = vpstm.q_score(
     F, Fz, Fzz, A, Az, Azz,
     weights, region, energies,

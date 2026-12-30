@@ -23,8 +23,8 @@ python examples/quickstart_demo.py
 ```
 
 The script generates synthetic files under `examples/demo_data/` and prints:
-- A **low-$Q$ orbital** ($Q \le 0.74 \to$ `avta_acceptable`), where AVTA closely tracks the near-molecular orbital shape and decay slope.
-- A **high-$Q$ orbital** ($Q > 0.74 \to$ `vp_recommended`), where differential decay across two atomic sites causes near-molecular slope/curvature mismatch.
+- A **low-$Q$ orbital** ($Q < 0.5 \to$ `avta_acceptable`), where AVTA closely tracks the source-plane orbital shape and decay slope.
+- A **high-$Q$ orbital** ($Q \ge 0.5 \to$ `vp_recommended`), where differential decay across two atomic sites causes source-plane slope/curvature mismatch.
 - Converged planar (`propagate`) and corrugated-boundary (`propagate_region`) 3D VP solutions.
 
 You can then inspect how the YAML CLI works:
@@ -36,9 +36,9 @@ cat q_result.json
 
 In `q_result.json`, look at:
 - `"Q"`: overall dimensionless descriptor (Eq. 2 of the main text).
-- `"recommendation"`: `"avta_acceptable"` ($Q \le 0.74$) or `"vp_recommended"` ($Q > 0.74$).
+- `"recommendation"`: `"avta_acceptable"` ($Q < 0.5$) or `"vp_recommended"` ($Q \ge 0.5$).
 - `"components"`: region-weighted RMS breakdown of the three Taylor terms normalized by $\|J_{\mathrm{DFT}}\|_\Omega$:
-  - `source`: near-molecular pattern mismatch $\Delta J$ on $z_0$;
+  - `source`: source-plane pattern mismatch $\Delta J$ on $z_0$;
   - `slope`: first-derivative mismatch $l\,\partial_z\Delta J$;
   - `curvature`: second-derivative mismatch $\frac{1}{2}l^2\,\partial_z^2\Delta J$.
 
@@ -72,7 +72,7 @@ In `q_result.json`, look at:
    )
    ```
 
-If $Q > 0.74$, proceed to Lesson 3 for explicit real-space VP.
+If $Q \ge 0.5$, proceed to Lesson 3 for explicit real-space VP.
 
 ---
 

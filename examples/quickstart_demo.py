@@ -2,8 +2,8 @@
 
 Generates self-contained synthetic data under ``examples/demo_data/`` so users can
 immediately test both the Python API and CLI configs:
-  1. Low-Q case (AVTA closely matches near-molecular orbital -> Q <= 0.74)
-  2. High-Q case (near-molecular amplitude & decay-slope mismatch -> Q > 0.74)
+  1. Low-Q case (AVTA closely matches source-plane orbital -> Q < 0.5)
+  2. High-Q case (source-plane amplitude & decay-slope mismatch -> Q >= 0.5)
   3. Real-space vacuum propagation (planar ``vp`` and corrugated ``vp_region``)
 
 Run:
@@ -121,7 +121,7 @@ def main():
     if args.prepare_only:
         return
 
-    print("\n[2/3] Running Q pre-screening (threshold Q = 0.74):")
+    print("\n[2/3] Running Q pre-screening (threshold Q = 0.5):")
     for label, fname in [("Low-Q example ", "source_jet_low_q.npz"), ("High-Q example", "source_jet.npz")]:
         d = np.load(out_dir / fname)
         q_val, detail = vpstm.q_score(

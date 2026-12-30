@@ -53,7 +53,8 @@ def test_evaluate_plane_derivatives_and_classify():
     assert np.allclose(f, expected)
     assert np.allclose(fz, -1.2 * expected, rtol=1e-3)
     assert np.allclose(fzz, 1.44 * expected, rtol=1e-3)
-    assert classify_q(Q_THRESHOLD) == "avta_acceptable"
+    assert classify_q(Q_THRESHOLD - 0.01) == "avta_acceptable"
+    assert classify_q(Q_THRESHOLD) == "vp_recommended"
     assert classify_q(Q_THRESHOLD + 0.01) == "vp_recommended"
 
 
